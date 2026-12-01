@@ -4,7 +4,7 @@
 use aya_ebpf::{
     helpers::{
         bpf_get_current_comm, bpf_get_current_pid_tgid, bpf_get_current_uid_gid,
-        bpf_probe_read_user_str_bytes, bpf_probe_read_user_buf
+        bpf_probe_read_user_str_bytes, bpf_probe_read_user_buf, bpf_get_current_cgroup_id
     },
     macros::{map, tracepoint},
     maps::{RingBuf, HashMap},
@@ -17,11 +17,13 @@ const MAX_PATH_LEN: usize = 64;
 static EVENTS: RingBuf = RingBuf::with_byte_size(256 * 1024, 0);
 #[map]
 static TRACKED: HashMap<u32, u8> = HashMap::with_max_entries(4096, 0);
+#[map]
+static TRACKED_CGROUPS: HashMap<u64, u8> = HashMap::with_max_entries(4096, 0);
 
 #[inline(always)]
 fn is_tracked() -> bool {
-    let tgid = (bpf_get_current_pid_tgid() >> 32) as u32;
-    unsafe { TRACKED.get(&tgid).is_some() }
+    let tgid = unsafe{bpf_get_current_cgroup_id()};
+    unsafe { TRACKED_CGROUPS.get(&tgid).is_some() }
 }
 
 pub const EVENT_EXEC: u32 = 1;
