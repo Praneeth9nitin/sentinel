@@ -4,8 +4,7 @@
 
 Built with Rust and eBPF ([Aya](https://aya-rs.dev)). Linux only. **Early version (v0.2): alert-only.**
 
-<!-- Put the 60-second demo recording (GIF or video) here. This is the most important line in the file. -->
-![demo](docs/demo.gif)
+https://github.com/user-attachments/assets/2f4e6c2c-2766-4731-8d5e-50c85b3949b0
 
 ## Why
 
