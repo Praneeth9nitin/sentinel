@@ -182,5 +182,3 @@ This is an early project. The most useful thing you can do is **tell me how you 
 Security issues: please report them privately (see `SECURITY.md` once added).
 
 ## License
-
-Dual MIT / Apache-2.0 for userspace code, GPL for the eBPF programs (required by the kernel for some helper functions). Check the `LICENSE-*` files in the repo.
